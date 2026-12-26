@@ -1,0 +1,1 @@
+# Google chrome blocker for youtube shorts #
