@@ -12,6 +12,23 @@
 
   const ATTRS = ['title', 'aria-label', 'tab-title'];
   const HIDDEN_CLASS = 'blocky-hidden';
+  const RECS_CLASS = 'blocky-hide-recs';
+
+  function applyRecsSetting(enabled) {
+    if (document.documentElement) {
+      document.documentElement.classList.toggle(RECS_CLASS, !!enabled);
+    }
+  }
+
+  chrome.storage.sync.get({ blockRecommendations: false }, (items) => {
+    applyRecsSetting(items.blockRecommendations);
+  });
+
+  chrome.storage.onChanged.addListener((changes, area) => {
+    if (area === 'sync' && changes.blockRecommendations) {
+      applyRecsSetting(changes.blockRecommendations.newValue);
+    }
+  });
 
   function isShortsLabel(value) {
     return typeof value === 'string' && value.trim().toLowerCase() === 'shorts';

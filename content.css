@@ -22,3 +22,11 @@ ytm-reel-shelf-renderer,
 .blocky-hidden {
   display: none !important;
 }
+
+/* Recommended videos on watch pages (toggle via popup) */
+html.blocky-hide-recs ytd-watch-flexy #secondary #related,
+html.blocky-hide-recs ytd-watch-flexy ytd-watch-next-secondary-results-renderer,
+html.blocky-hide-recs ytd-watch-grid ytd-watch-next-secondary-results-renderer,
+html.blocky-hide-recs ytm-item-section-renderer[section-identifier="related-items"] {
+  display: none !important;
+}
