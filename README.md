@@ -1,4 +1,4 @@
-# Blocky – YouTube Shorts Hider
+# Blocky - pomaga się skupić
 
 Proste rozszerzenie do Google Chrome (Manifest V3), które ukrywa zakładkę **Shorts** oraz sekcje z filmami Shorts na stronie `youtube.com` (w tym `www.youtube.com` i `m.youtube.com`).
 
@@ -16,7 +16,7 @@ Proste rozszerzenie do Google Chrome (Manifest V3), które ukrywa zakładkę **S
 1. Otwórz w Google Chrome adres: `chrome://extensions`
 2. Włącz **Tryb dewelopera** (przełącznik w prawym górnym rogu).
 3. Kliknij **Załaduj rozpakowane**.
-4. Wybierz folder repozytorium: `d:\blocky`.
+4. Wybierz folder z pobranym i rozpakowanym repozytorium na komputerze
 5. Odśwież kartę z `youtube.com`.
 
 ## Struktura projektu
@@ -26,6 +26,3 @@ Proste rozszerzenie do Google Chrome (Manifest V3), które ukrywa zakładkę **S
 - `content.js` – skrypt pomocniczy dla dynamicznie dodawanych zakładek Shorts
 - `icons/` – ikony rozszerzenia (16×16, 48×48, 128×128)
 
-## Uwaga
-
-YouTube regularnie zmienia strukturę HTML i nazwy komponentów, więc w przyszłości niektóre selektory w `content.css` lub `content.js` mogą wymagać aktualizacji.
