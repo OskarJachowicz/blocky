@@ -1,0 +1,18 @@
+{
+  "manifest_version": 3,
+  "name": "Blocky – YouTube Shorts Hider",
+  "version": "1.0.0",
+  "description": "Hides the Shorts tab and Shorts sections on YouTube.",
+  "content_scripts": [
+    {
+      "matches": [
+        "https://www.youtube.com/*",
+        "https://youtube.com/*",
+        "https://m.youtube.com/*"
+      ],
+      "css": ["content.css"],
+      "js": ["content.js"],
+      "run_at": "document_start"
+    }
+  ]
+}
