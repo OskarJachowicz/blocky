@@ -12,21 +12,34 @@
 
   const ATTRS = ['title', 'aria-label', 'tab-title'];
   const HIDDEN_CLASS = 'blocky-hidden';
-  const RECS_CLASS = 'blocky-hide-recs';
+  const SETTING_CLASSES = {
+    blockRecommendations: 'blocky-hide-recs',
+    blockComments: 'blocky-hide-comments'
+  };
+  const DEFAULT_SETTINGS = {
+    blockRecommendations: false,
+    blockComments: false
+  };
 
-  function applyRecsSetting(enabled) {
-    if (document.documentElement) {
-      document.documentElement.classList.toggle(RECS_CLASS, !!enabled);
+  function applySetting(key, enabled) {
+    const className = SETTING_CLASSES[key];
+    if (className && document.documentElement) {
+      document.documentElement.classList.toggle(className, !!enabled);
     }
   }
 
-  chrome.storage.sync.get({ blockRecommendations: false }, (items) => {
-    applyRecsSetting(items.blockRecommendations);
+  chrome.storage.sync.get(DEFAULT_SETTINGS, (items) => {
+    for (const key of Object.keys(SETTING_CLASSES)) {
+      applySetting(key, items[key]);
+    }
   });
 
   chrome.storage.onChanged.addListener((changes, area) => {
-    if (area === 'sync' && changes.blockRecommendations) {
-      applyRecsSetting(changes.blockRecommendations.newValue);
+    if (area !== 'sync') return;
+    for (const key of Object.keys(SETTING_CLASSES)) {
+      if (changes[key]) {
+        applySetting(key, changes[key].newValue);
+      }
     }
   });
 
