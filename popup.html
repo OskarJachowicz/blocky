@@ -13,21 +13,41 @@
     </header>
 
     <main>
-      <label class="switch-row" for="blockRecommendations">
-        <span class="switch-label">Blokuj proponowane filmy</span>
-        <span class="switch">
-          <input
-            type="checkbox"
-            id="blockRecommendations"
-            role="switch"
-            aria-describedby="recsHint"
-          />
-          <span class="slider" aria-hidden="true"></span>
-        </span>
-      </label>
-      <p class="hint" id="recsHint">
-        Ukrywa proponowane filmy obok odtwarzanego filmu. Strona główna działa normalnie.
-      </p>
+      <section class="setting">
+        <label class="switch-row" for="blockRecommendations">
+          <span class="switch-label">Blokuj proponowane filmy</span>
+          <span class="switch">
+            <input
+              type="checkbox"
+              id="blockRecommendations"
+              role="switch"
+              aria-describedby="recsHint"
+            />
+            <span class="slider" aria-hidden="true"></span>
+          </span>
+        </label>
+        <p class="hint" id="recsHint">
+          Ukrywa proponowane filmy obok odtwarzanego filmu. Strona główna działa normalnie.
+        </p>
+      </section>
+
+      <section class="setting">
+        <label class="switch-row" for="blockComments">
+          <span class="switch-label">Ukryj komentarze</span>
+          <span class="switch">
+            <input
+              type="checkbox"
+              id="blockComments"
+              role="switch"
+              aria-describedby="commentsHint"
+            />
+            <span class="slider" aria-hidden="true"></span>
+          </span>
+        </label>
+        <p class="hint" id="commentsHint">
+          Ukrywa sekcję komentarzy pod odtwarzanym filmem.
+        </p>
+      </section>
     </main>
 
     <script src="popup.js"></script>
