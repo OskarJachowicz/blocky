@@ -1,4 +1,4 @@
-# Blocky - pomaga się skupić
+# Blocky - nie daj się rozproszyć
 
 Proste rozszerzenie do Google Chrome (Manifest V3), które ukrywa zakładkę **Shorts** oraz sekcje z filmami Shorts na stronie `youtube.com` (w tym `www.youtube.com` i `m.youtube.com`).
 
