@@ -11,14 +11,13 @@ Proste rozszerzenie do Google Chrome (Manifest V3), które ukrywa zakładkę **S
 - zakładka **Shorts** na dolnym pasku nawigacji wersji mobilnej (pivot bar),
 - dynamicznie renderowane elementy i filtry z etykietą „Shorts” (fallback w `content.js` z użyciem `MutationObserver` i nasłuchiwania `yt-navigate-finish`).
 
-## Blokowanie proponowanych filmów
+## Przełączniki w oknie rozszerzenia
 
 1. Kliknij ikonę rozszerzenia **Blocky** na pasku narzędzi Chrome (jeśli jej nie widać, kliknij ikonę puzzli i przypnij Blocky).
-2. Przełącz opcję **Blokuj proponowane filmy**.
-3. Zmiana działa na żywo na stronach odtwarzania filmów (ukrywa listę proponowanych obok i pod odtwarzaczem w węższym układzie, nie ruszając listy odtwarzania ani czatu na żywo).
-4. Strona główna `youtube.com` i inne podstrony działają normalnie.
-
-Ustawienie jest zapisywane w `chrome.storage.sync`.
+2. Możesz włączać i wyłączać niezależnie dwie opcje:
+   - **Blokuj proponowane filmy** – ukrywa listę proponowanych obok i pod odtwarzaczem w węższym układzie, nie ruszając listy odtwarzania ani czatu na żywo. Strona główna `youtube.com` i inne podstrony działają normalnie.
+   - **Ukryj komentarze** – ukrywa sekcję komentarzy pod odtwarzanym filmem (oraz panel komentarzy), nie ruszając opisu filmu ani czatu na żywo.
+3. Obie zmiany działają na żywo bez przeładowywania strony i są zapisywane w `chrome.storage.sync`.
 
 ## Instalacja (lokalnie)
 
@@ -33,8 +32,8 @@ Po aktualizacji plików rozszerzenia kliknij ikonę odświeżania na karcie **Bl
 ## Struktura projektu
 
 - `manifest.json` – konfiguracja rozszerzenia (Manifest V3)
-- `content.css` – reguły CSS ukrywające elementy Shorts od `document_start` oraz proponowane filmy po włączeniu przełącznika
-- `content.js` – skrypt pomocniczy dla dynamicznie dodawanych zakładek Shorts i synchronizacji ustawienia z `chrome.storage.sync`
-- `popup.html`, `popup.css`, `popup.js` – okno popup z przełącznikiem „Blokuj proponowane filmy”
+- `content.css` – reguły CSS ukrywające elementy Shorts od `document_start`, proponowane filmy oraz komentarze po włączeniu odpowiednich przełączników
+- `content.js` – skrypt pomocniczy dla dynamicznie dodawanych zakładek Shorts i synchronizacji ustawień z `chrome.storage.sync`
+- `popup.html`, `popup.css`, `popup.js` – okno popup z przełącznikami „Blokuj proponowane filmy” i „Ukryj komentarze”
 - `icons/` – ikony rozszerzenia (16×16, 48×48, 128×128)
 
